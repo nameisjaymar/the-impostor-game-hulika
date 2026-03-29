@@ -1,0 +1,48 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomCode": {
+        ".read": "auth != null",
+        "hostUid": {
+          ".write": "auth != null && (!data.exists() || data.val() === auth.uid)"
+        },
+        "status": {
+          ".write": "auth != null && root.child('rooms').child($roomCode).child('hostUid').val() === auth.uid"
+        },
+        "settings": {
+          ".write": "auth != null && root.child('rooms').child($roomCode).child('hostUid').val() === auth.uid"
+        },
+        "players": {
+          "$playerId": {
+            ".write": "auth != null && $playerId === auth.uid",
+            ".read": "auth != null",
+            "role": {
+              ".read": "auth != null && $playerId === auth.uid",
+              ".write": false
+            }
+          }
+        },
+        "currentRound": {
+          ".read": "auth != null",
+          ".write": false,
+          "word": {
+            ".read": "auth != null"
+          }
+        },
+        "votes": {
+          "$voterId": {
+            ".write": "auth != null && $voterId === auth.uid && !data.exists()",
+            ".read": "auth != null"
+          }
+        },
+        "signaling": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        },
+        "createdAt": {
+          ".write": "auth != null && !data.exists()"
+        }
+      }
+    }
+  }
+}
